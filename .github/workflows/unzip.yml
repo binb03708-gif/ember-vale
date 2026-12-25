@@ -1,0 +1,21 @@
+name: unzip
+on:
+  push:
+    paths: ['game-modern.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o game-modern.zip
+          ls -R
+          rm -f game-modern.zip
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Deploy modern Ember Vale" || echo nochange
+          git push
